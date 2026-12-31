@@ -105,9 +105,9 @@ Open the local URL displayed in your terminal.
 - Present reconciliation results in an organised format.
 - Provide a practical web-based solution for handling transaction data.
 
-## Author
+## Developer
 
-**Saloni Saini**
+**Saloni **
 
 B.Tech – Information Technology  
 National Institute of Technology Srinagar
