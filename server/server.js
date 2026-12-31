@@ -6,26 +6,46 @@ const csv = require("csv-parser");
 const { Readable } = require("stream");
 
 const app = express();
-
 const PORT = process.env.PORT || 5000;
 
-app.use(cors());
+// ---------------- CORS ----------------
+app.use(cors({
+  origin: "*",
+  methods: ["GET", "POST", "OPTIONS"],
+  allowedHeaders: ["Content-Type"]
+}));
+
 app.use(express.json());
 
+// ---------------- FILE UPLOAD ----------------
 const upload = multer({
   storage: multer.memoryStorage(),
   limits: {
     fileSize: 5 * 1024 * 1024
+  },
+  fileFilter: (req, file, cb) => {
+    if (
+      file.mimetype === "text/csv" ||
+      file.originalname.toLowerCase().endsWith(".csv") ||
+      file.mimetype === "application/vnd.ms-excel"
+    ) {
+      cb(null, true);
+    } else {
+      cb(new Error("Only CSV files are allowed."));
+    }
   }
 });
 
-// Read uploaded CSV files
+// ---------------- CSV PARSER ----------------
 function parseCSV(buffer) {
   return new Promise((resolve, reject) => {
     const rows = [];
 
-    Readable.from(buffer)
-      .pipe(csv())
+    Readable.from([buffer])
+      .pipe(csv({
+        mapHeaders: ({ header }) =>
+          header.replace(/^\uFEFF/, "").trim().toLowerCase()
+      }))
       .on("data", (row) => {
         rows.push(row);
       })
@@ -36,41 +56,36 @@ function parseCSV(buffer) {
   });
 }
 
-// Backend home route
+// ---------------- HOME ROUTE ----------------
 app.get("/", (req, res) => {
   res.json({
+    success: true,
     message: "Welcome to ReconX API",
     status: "Backend running successfully"
   });
 });
 
-// Backend health check
+// ---------------- HEALTH CHECK ----------------
 app.get("/api/health", (req, res) => {
-  res.json({
+  res.status(200).json({
     success: true,
     message: "ReconX server is healthy"
   });
 });
 
-// Payment reconciliation API
+// ---------------- RECONCILIATION API ----------------
 app.post(
   "/api/reconcile",
   upload.fields([
-    {
-      name: "bankFile",
-      maxCount: 1
-    },
-    {
-      name: "paymentFile",
-      maxCount: 1
-    }
+    { name: "bankFile", maxCount: 1 },
+    { name: "paymentFile", maxCount: 1 }
   ]),
   async (req, res) => {
     try {
-      // Check uploaded files
       if (
-        !req.files?.bankFile ||
-        !req.files?.paymentFile
+        !req.files ||
+        !req.files.bankFile ||
+        !req.files.paymentFile
       ) {
         return res.status(400).json({
           success: false,
@@ -78,7 +93,7 @@ app.post(
         });
       }
 
-      // Parse CSV files
+      // Parse both CSV files
       const bankRows = await parseCSV(
         req.files.bankFile[0].buffer
       );
@@ -87,18 +102,21 @@ app.post(
         req.files.paymentFile[0].buffer
       );
 
-      // Extract transaction information
-      const getValue = (row, keys) => {
-        const key = Object.keys(row).find((k) =>
-          keys.includes(k.trim().toLowerCase())
-        );
+      // Get transaction values
+      function getValue(row, keys) {
+        for (const key of keys) {
+          if (
+            row[key] !== undefined &&
+            String(row[key]).trim() !== ""
+          ) {
+            return String(row[key]).trim();
+          }
+        }
+        return "";
+      }
 
-        return key
-          ? String(row[key] || "").trim()
-          : "";
-      };
-
-      const prepare = (rows) => {
+      // Prepare transaction data
+      function prepare(rows) {
         return rows
           .map((row) => ({
             id: getValue(row, [
@@ -111,7 +129,7 @@ app.post(
               getValue(row, [
                 "amount",
                 "transaction amount"
-              ])
+              ]).replace(/,/g, "")
             )
           }))
           .filter(
@@ -119,7 +137,7 @@ app.post(
               row.id &&
               Number.isFinite(row.amount)
           );
-      };
+      }
 
       const bank = prepare(bankRows);
       const payment = prepare(paymentRows);
@@ -183,18 +201,15 @@ app.post(
         }
       });
 
-      // Send reconciliation results
-      res.json({
+      // Send results
+      return res.status(200).json({
         success: true,
 
         summary: {
           matched: matched.length,
-          missingInPayment:
-            missingInPayment.length,
-          missingInBank:
-            missingInBank.length,
-          amountMismatch:
-            amountMismatch.length,
+          missingInPayment: missingInPayment.length,
+          missingInBank: missingInBank.length,
+          amountMismatch: amountMismatch.length,
           duplicates:
             bankDuplicates.size +
             paymentDuplicates.size
@@ -214,21 +229,37 @@ app.post(
       });
 
     } catch (error) {
-      console.error(
-        "Reconciliation Error:",
-        error
-      );
+      console.error("Reconciliation Error:", error);
 
-      res.status(500).json({
+      return res.status(500).json({
         success: false,
-        message:
-          "Unable to process the uploaded CSV files."
+        message: error.message ||
+          "Unable to process uploaded CSV files."
       });
     }
   }
 );
 
-// Start server
+// ---------------- ERROR HANDLER ----------------
+app.use((error, req, res, next) => {
+  console.error("Server Error:", error.message);
+
+  if (error instanceof multer.MulterError) {
+    return res.status(400).json({
+      success: false,
+      message: error.code === "LIMIT_FILE_SIZE"
+        ? "File size must not exceed 5 MB."
+        : error.message
+    });
+  }
+
+  return res.status(400).json({
+    success: false,
+    message: error.message || "Something went wrong."
+  });
+});
+
+// ---------------- START SERVER ----------------
 app.listen(PORT, "0.0.0.0", () => {
   console.log(
     `ReconX backend running on port ${PORT}`
