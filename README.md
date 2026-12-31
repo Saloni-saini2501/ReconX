@@ -107,7 +107,7 @@ Open the local URL displayed in your terminal.
 
 ## Developer
 
-**Saloni **
+Saloni 
 
 B.Tech – Information Technology  
 National Institute of Technology Srinagar
