@@ -1,119 +1,94 @@
-# ReconX – Smart Payment Reconciliation Platform
+# ReconX – Smart Payment Reconciliation System
 
-ReconX is a web-based payment reconciliation platform designed to simplify the process of comparing bank and payment transaction records. It helps identify matching transactions, missing records and amount mismatches using uploaded CSV files.
+ReconX is a web-based payment reconciliation application that compares bank transaction records with payment transaction records and identifies discrepancies automatically.
 
-## About the Project
+It helps users verify transactions, detect mismatches, and identify missing or duplicate records through a simple and user-friendly dashboard.
 
-Managing payment records manually can be time-consuming, especially when dealing with multiple transaction files. ReconX aims to make this process easier by providing a simple interface to upload and compare transaction data and review reconciliation results.
+## Live Demo
 
-## Key Features
+**Frontend:** [ReconX Live Demo](https://reconx1.vercel.app/)
 
-- **CSV File Processing:** Upload transaction records in CSV format.
-- **Transaction Matching:** Compare transaction records to identify matching entries.
-- **Mismatch Detection:** Identify missing transactions and amount differences.
-- **Reconciliation Results:** View the results of the comparison in an organised format.
-- **Report Generation:** Download reconciliation results as a CSV report.
-- **User-Friendly Interface:** Simple web interface for managing the reconciliation process.
+**Backend Health Check:** [ReconX Backend](https://reconx-n0mr.onrender.com/api/health)
+
+## Features
+
+- Upload bank transaction CSV files.
+- Upload payment transaction CSV files.
+- Automatically compare transaction IDs and amounts.
+- Identify matched transactions.
+- Detect amount mismatches.
+- Find transactions missing from either file.
+- Identify duplicate transactions.
+- Display reconciliation results through an interactive dashboard.
+- Simple and user-friendly interface.
 
 ## Technologies Used
 
-| Technology | Purpose |
-|---|---|
-| React.js | Frontend development |
-| JavaScript | Application logic |
-| Node.js | Backend runtime |
-| Express.js | Backend API development |
-| CSS | Interface styling |
-| CSV | Transaction data processing |
+### Frontend
+- React.js
+- JavaScript
+- CSS
+- Vite
 
-## Project Structure
+### Backend
+- Node.js
+- Express.js
+- Multer
+- CSV Parser
 
-```text
-ReconX/
-│
-├── client/
-│   ├── public/
-│   └── src/
-│
-├── server/
-│   └── server files
-│
-└── README.md
-```
+## How It Works
 
-*The structure above is illustrative; adjust it if your actual folders differ.*
+1. Upload the bank transaction CSV file.
+2. Upload the payment transaction CSV file.
+3. Click the **Reconcile** button.
+4. The backend processes both CSV files.
+5. ReconX compares transaction IDs and amounts.
+6. The dashboard displays matched transactions and discrepancies.
 
-## Getting Started
+## Sample Test Results
 
-### 1. Clone the Repository
+| Reconciliation Category | Result |
+|---|---:|
+| Matched Transactions | 2 |
+| Amount Mismatches | 1 |
+| Missing in Payment | 1 |
+| Missing in Bank | 1 |
+| Duplicates | 0 |
+
+## Run Locally
+
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/Saloni-saini2501/ReconX.git
 ```
 
-### 2. Open the Project
+### 2. Open the project folder
 
 ```bash
 cd ReconX
 ```
 
-### 3. Install Dependencies
-
-Install the frontend dependencies:
+### 3. Install dependencies
 
 ```bash
-cd client
 npm install
 ```
 
-Install the backend dependencies:
+### 4. Start the frontend
 
 ```bash
-cd ../server
-npm install
-```
-
-### 4. Run the Application
-
-Start the backend using the start script configured in your server's `package.json`.
-
-```bash
-npm start
-```
-
-In a separate terminal, start the frontend:
-
-```bash
-cd client
 npm run dev
 ```
 
-Open the local URL displayed in your terminal.
+The backend is maintained separately and must also be started for local reconciliation.
 
-## How It Works
+## Project Objective
 
-1. Upload transaction records in CSV format.
-2. The application processes the uploaded data.
-3. Transaction records are compared to identify matching entries.
-4. Missing records and amount mismatches are highlighted.
-5. View and download the reconciliation results.
-
-## Project Goals
-
-- Reduce manual effort in transaction reconciliation.
-- Make transaction discrepancies easier to identify.
-- Present reconciliation results in an organised format.
-- Provide a practical web-based solution for handling transaction data.
-
-## Developer
-
-Saloni 
-
-B.Tech – Information Technology  
-National Institute of Technology Srinagar
-
-- GitHub: [Saloni-saini2501](https://github.com/Saloni-saini2501)
+The objective of ReconX is to simplify financial transaction verification by reducing manual comparison and helping users identify discrepancies efficiently.
 
 ---
 
-*ReconX is an academic and portfolio project developed to explore full-stack web development and transaction data processing.*
+**Developed by:** Saloni
+
+**GitHub:** [Saloni-saini2501](https://github.com/Saloni-saini2501)
