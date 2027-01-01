@@ -15,32 +15,35 @@ It helps users verify transactions, detect mismatches, and identify missing or d
 ### 1. Main Dashboard
 An overview of the ReconX application and its reconciliation interface.
 
-![ReconX Dashboard](screenshots/01-dashboard.png)
+<img width="1250" height="647" alt="image" src="https://github.com/user-attachments/assets/91eba0b8-b24e-4339-b3ae-7e4416faf51f" />
+
 
 ### 2. CSV File Upload Interface
 Upload bank transaction and payment transaction CSV files.
 
-![CSV File Upload](screenshots/02-file-upload.png)
+<img width="1205" height="645" alt="image" src="https://github.com/user-attachments/assets/46078cdd-333c-4c4d-a07b-965aa40bd839" />
+
 
 ### 3. Reconciliation Processing
 Processing and comparing the uploaded transaction records.
 
-![Reconciliation Processing](screenshots/03-processing.png)
+<img width="1143" height="673" alt="image" src="https://github.com/user-attachments/assets/6a724680-d9db-42ed-9a52-a31ea7b7bec2" />
 
 ### 4. Reconciliation Summary
 A summary of matched, mismatched and missing transactions.
 
-![Reconciliation Summary](screenshots/04-summary.png)
+<img width="1015" height="533" alt="image" src="https://github.com/user-attachments/assets/3b42a533-c739-457e-b4e3-ed61364e2ce5" />
+
 
 ### 5. Transaction Comparison
 Comparing transaction IDs and amounts between bank and payment records.
 
-![Transaction Comparison](screenshots/05-transaction-comparison.png)
+<img width="1154" height="643" alt="image" src="https://github.com/user-attachments/assets/6df9dd35-3862-4cbe-99be-9d820128fb53" />
 
 ### 6. Missing and Duplicate Transactions
 Identifying discrepancies and missing or duplicate transaction records.
 
-![Discrepancy Detection](screenshots/06-discrepancies.png)
+<img width="1130" height="648" alt="image" src="https://github.com/user-attachments/assets/922e2211-a2a5-48c0-9975-26a408403e00" />
 
 ## Features
 
