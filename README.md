@@ -10,6 +10,38 @@ It helps users verify transactions, detect mismatches, and identify missing or d
 
 **Backend Health Check:** [ReconX Backend](https://reconx-n0mr.onrender.com/api/health)
 
+## Screenshots
+
+### 1. Main Dashboard
+An overview of the ReconX application and its reconciliation interface.
+
+![ReconX Dashboard](screenshots/01-dashboard.png)
+
+### 2. CSV File Upload Interface
+Upload bank transaction and payment transaction CSV files.
+
+![CSV File Upload](screenshots/02-file-upload.png)
+
+### 3. Reconciliation Processing
+Processing and comparing the uploaded transaction records.
+
+![Reconciliation Processing](screenshots/03-processing.png)
+
+### 4. Reconciliation Summary
+A summary of matched, mismatched and missing transactions.
+
+![Reconciliation Summary](screenshots/04-summary.png)
+
+### 5. Transaction Comparison
+Comparing transaction IDs and amounts between bank and payment records.
+
+![Transaction Comparison](screenshots/05-transaction-comparison.png)
+
+### 6. Missing and Duplicate Transactions
+Identifying discrepancies and missing or duplicate transaction records.
+
+![Discrepancy Detection](screenshots/06-discrepancies.png)
+
 ## Features
 
 - Upload bank transaction CSV files.
@@ -20,7 +52,6 @@ It helps users verify transactions, detect mismatches, and identify missing or d
 - Find transactions missing from either file.
 - Identify duplicate transactions.
 - Display reconciliation results through an interactive dashboard.
-- Simple and user-friendly interface.
 
 ## Technologies Used
 
